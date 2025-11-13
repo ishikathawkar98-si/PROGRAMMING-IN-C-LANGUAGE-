@@ -1,0 +1,865 @@
+Write a C Programs to demonstrate the working of Arithmetic, Logical, Relational, and Conditional Operators
+#include <stdio.h>
+
+int main() {
+    int a = 10, b = 5, c;
+    int x = 1, y = 0;
+
+    // Arithmetic Operators
+    printf("=== Arithmetic Operators ===\n");
+    printf("a = %d, b = %d\n", a, b);
+    printf("a + b = %d\n", a + b);
+    printf("a - b = %d\n", a - b);
+    printf("a * b = %d\n", a * b);
+    printf("a / b = %d\n", a / b);
+    printf("a %% b = %d\n\n", a % b);
+
+    // Relational Operators
+    printf("=== Relational Operators ===\n");
+    printf("a > b : %d\n", a > b);
+    printf("a < b : %d\n", a < b);
+    printf("a == b : %d\n", a == b);
+    printf("a != b : %d\n", a != b);
+    printf("a >= b : %d\n", a >= b);
+    printf("a <= b : %d\n\n", a <= b);
+
+    // Logical Operators
+    printf("=== Logical Operators ===\n");
+    printf("x = %d, y = %d\n", x, y);
+    printf("x && y = %d\n", x && y);  // AND
+    printf("x || y = %d\n", x || y);  // OR
+    printf("!x = %d\n\n", !x);        // NOT
+
+    // Conditional (Ternary) Operator
+    printf("=== Conditional (Ternary) Operator ===\n");
+    c = (a > b) ? a : b;
+    printf("Larger of a and b is: %d\n", c);
+
+    c = (x && y) ? 100 : 200;
+    printf("Result of conditional test: %d\n", c);
+
+    return 0;
+}
+Write a  C Programs on Looping and Branching Statements including Switch-Case, Conditional Checks, Quadratic Equations, Calendar Operations, and Digit Processing
+#include <stdio.h>
+#include <math.h>
+
+int main() {
+    int choice;
+
+    while (1) {
+        printf("\n====== MENU ======\n");
+        printf("1. Conditional Check (Even or Odd)\n");
+        printf("2. Switch-Case Example (Basic Calculator)\n");
+        printf("3. Solve Quadratic Equation\n");
+        printf("4. Calendar Operation (Leap Year Check)\n");
+        printf("5. Digit Processing (Sum and Reverse)\n");
+        printf("6. Exit\n");
+        printf("Enter your choice (1-6): ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1: {
+                // Conditional Check
+                int num;
+                printf("Enter an integer: ");
+                scanf("%d", &num);
+
+                if (num % 2 == 0)
+                    printf("%d is Even.\n", num);
+                else
+                    printf("%d is Odd.\n", num);
+                break;
+            }
+
+            case 2: {
+                // Switch-Case: Basic Calculator
+                char op;
+                double a, b;
+                printf("Enter two numbers: ");
+                scanf("%lf %lf", &a, &b);
+                printf("Enter operator (+, -, *, /): ");
+                scanf(" %c", &op);
+
+                switch (op) {
+                    case '+':
+                        printf("Result = %.2lf\n", a + b);
+                        break;
+                    case '-':
+                        printf("Result = %.2lf\n", a - b);
+                        break;
+                    case '*':
+                        printf("Result = %.2lf\n", a * b);
+                        break;
+                    case '/':
+                        if (b != 0)
+                            printf("Result = %.2lf\n", a / b);
+                        else
+                            printf("Error! Division by zero.\n");
+                        break;
+                    default:
+                        printf("Invalid Operator!\n");
+                }
+                break;
+            }
+
+            case 3: {
+                // Quadratic Equation: ax^2 + bx + c = 0
+                double a, b, c, d, root1, root2;
+                printf("Enter coefficients a, b, c: ");
+                scanf("%lf %lf %lf", &a, &b, &c);
+
+                d = b * b - 4 * a * c;  // Discriminant
+
+                if (d > 0) {
+                    root1 = (-b + sqrt(d)) / (2 * a);
+                    root2 = (-b - sqrt(d)) / (2 * a);
+                    printf("Roots are real and different: %.2lf , %.2lf\n", root1, root2);
+                } else if (d == 0) {
+                    root1 = -b / (2 * a);
+                    printf("Roots are real and equal: %.2lf\n", root1);
+                } else {
+                    double real = -b / (2 * a);
+                    double imag = sqrt(-d) / (2 * a);
+                    printf("Roots are complex: %.2lf + %.2lfi , %.2lf - %.2lfi\n", real, imag, real, imag);
+                }
+                break;
+            }
+
+            case 4: {
+                // Calendar Operation: Leap Year Check
+                int year;
+                printf("Enter a year: ");
+                scanf("%d", &year);
+
+                if ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0))
+                    printf("%d is a Leap Year.\n", year);
+                else
+                    printf("%d is NOT a Leap Year.\n", year);
+                break;
+            }
+
+            case 5: {
+                // Digit Processing: Sum and Reverse
+                int num, sum = 0, rev = 0, rem;
+                printf("Enter an integer: ");
+                scanf("%d", &num);
+
+                int temp = num;
+                while (num != 0) {
+                    rem = num % 10;
+                    sum += rem;
+                    rev = rev * 10 + rem;
+                    num /= 10;
+                }
+                printf("Sum of digits = %d\n", sum);
+                printf("Reversed number = %d\n", rev);
+                break;
+            }
+
+            case 6:
+                printf("Exiting program. Goodbye!\n");
+                return 0;
+
+            default:
+                printf("Invalid choice! Please try again.\n");
+        }
+    }
+
+    return 0;
+}
+Write a C Programs on Arrays including Mean, Variance, Deviation, Sum of Positives and Negatives, Transpose, and Lower Triangular Matrix
+#include <stdio.h>
+#include <math.h>
+
+int main() {
+    int choice;
+
+    while (1) {
+        printf("\n===== ARRAY OPERATIONS MENU =====\n");
+        printf("1. Mean, Variance, and Standard Deviation\n");
+        printf("2. Sum of Positive and Negative Numbers\n");
+        printf("3. Transpose of a Matrix\n");
+        printf("4. Lower Triangular Matrix\n");
+        printf("5. Exit\n");
+        printf("Enter your choice (1-5): ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+
+            case 1: {
+                // Mean, Variance, and Deviation
+                int n;
+                printf("Enter number of elements: ");
+                scanf("%d", &n);
+
+                double arr[n], sum = 0, mean, variance = 0, stddev;
+                printf("Enter %d elements:\n", n);
+                for (int i = 0; i < n; i++) {
+                    scanf("%lf", &arr[i]);
+                    sum += arr[i];
+                }
+
+                mean = sum / n;
+
+                for (int i = 0; i < n; i++) {
+                    variance += pow(arr[i] - mean, 2);
+                }
+
+                variance /= n;
+                stddev = sqrt(variance);
+
+                printf("\nMean = %.2lf\n", mean);
+                printf("Variance = %.2lf\n", variance);
+                printf("Standard Deviation = %.2lf\n", stddev);
+                break;
+            }
+
+            case 2: {
+                // Sum of Positive and Negative Numbers
+                int n, num, posSum = 0, negSum = 0;
+                printf("Enter number of elements: ");
+                scanf("%d", &n);
+
+                printf("Enter %d integers:\n", n);
+                for (int i = 0; i < n; i++) {
+                    scanf("%d", &num);
+                    if (num >= 0)
+                        posSum += num;
+                    else
+                        negSum += num;
+                }
+
+                printf("Sum of Positive Numbers = %d\n", posSum);
+                printf("Sum of Negative Numbers = %d\n", negSum);
+                break;
+            }
+
+            case 3: {
+                // Transpose of a Matrix
+                int r, c;
+                printf("Enter number of rows and columns: ");
+                scanf("%d %d", &r, &c);
+
+                int matrix[r][c];
+                printf("Enter elements of matrix:\n");
+                for (int i = 0; i < r; i++)
+                    for (int j = 0; j < c; j++)
+                        scanf("%d", &matrix[i][j]);
+
+                printf("\nOriginal Matrix:\n");
+                for (int i = 0; i < r; i++) {
+                    for (int j = 0; j < c; j++)
+                        printf("%d\t", matrix[i][j]);
+                    printf("\n");
+                }
+
+                printf("\nTranspose of Matrix:\n");
+                for (int i = 0; i < c; i++) {
+                    for (int j = 0; j < r; j++)
+                        printf("%d\t", matrix[j][i]);
+                    printf("\n");
+                }
+                break;
+            }
+
+            case 4: {
+                // Lower Triangular Matrix
+                int n;
+                printf("Enter size of square matrix (n x n): ");
+                scanf("%d", &n);
+
+                int matrix[n][n];
+                printf("Enter elements of matrix:\n");
+                for (int i = 0; i < n; i++)
+                    for (int j = 0; j < n; j++)
+                        scanf("%d", &matrix[i][j]);
+
+                printf("\nLower Triangular Matrix:\n");
+                for (int i = 0; i < n; i++) {
+                    for (int j = 0; j < n; j++) {
+                        if (i >= j)
+                            printf("%d\t", matrix[i][j]);
+                        else
+                            printf("0\t");
+                    }
+                    printf("\n");
+                }
+                break;
+            }
+
+            case 5:
+                printf("Exiting program. Goodbye!\n");
+                return 0;
+
+            default:
+                printf("Invalid choice! Please try again.\n");
+        }
+    }
+
+    return 0;
+}
+Write a C Programs on String Operations using Built-in Functions (strcat, strcpy, strcmp).
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char str1[100], str2[100], result[200];
+    int choice;
+
+    while (1) {
+        printf("\n===== STRING OPERATIONS MENU =====\n");
+        printf("1. String Copy (strcpy)\n");
+        printf("2. String Concatenation (strcat)\n");
+        printf("3. String Comparison (strcmp)\n");
+        printf("4. Exit\n");
+        printf("Enter your choice (1-4): ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1: {
+                // String Copy
+                printf("Enter a string: ");
+                scanf(" %[^\n]", str1); // reads string with spaces
+                strcpy(result, str1);
+                printf("Copied string: %s\n", result);
+                break;
+            }
+
+            case 2: {
+                // String Concatenation
+                printf("Enter first string: ");
+                scanf(" %[^\n]", str1);
+                printf("Enter second string: ");
+                scanf(" %[^\n]", str2);
+
+                strcpy(result, str1);   // copy first string
+                strcat(result, str2);   // concatenate second string
+                printf("Concatenated string: %s\n", result);
+                break;
+            }
+
+            case 3: {
+                // String Comparison
+                printf("Enter first string: ");
+                scanf(" %[^\n]", str1);
+                printf("Enter second string: ");
+                scanf(" %[^\n]", str2);
+
+                int cmp = strcmp(str1, str2);
+                if (cmp == 0)
+                    printf("Strings are equal.\n");
+                else if (cmp > 0)
+                    printf("First string is greater.\n");
+                else
+                    printf("Second string is greater.\n");
+                break;
+            }
+
+            case 4:
+                printf("Exiting program. Goodbye!\n");
+                return 0;
+
+            default:
+                printf("Invalid choice! Try again.\n");
+        }
+    }
+
+    return 0;
+}
+Write a C Programs on String Operations using User-defined Functions.
+#include <stdio.h>
+
+// Function to copy a string
+void str_copy(char dest[], const char src[]) {
+    int i = 0;
+    while (src[i] != '\0') {
+        dest[i] = src[i];
+        i++;
+    }
+    dest[i] = '\0';  // Null terminate the string
+}
+
+// Function to concatenate two strings
+void str_concat(char dest[], const char src[]) {
+    int i = 0, j = 0;
+
+    // Move to end of dest
+    while (dest[i] != '\0') {
+        i++;
+    }
+
+    // Copy src to dest
+    while (src[j] != '\0') {
+        dest[i] = src[j];
+        i++;
+        j++;
+    }
+    dest[i] = '\0';
+}
+
+// Function to compare two strings
+int str_compare(const char s1[], const char s2[]) {
+    int i = 0;
+
+    while (s1[i] != '\0' && s2[i] != '\0') {
+        if (s1[i] != s2[i])
+            return s1[i] - s2[i]; // difference of ASCII values
+        i++;
+    }
+    return s1[i] - s2[i];
+}
+
+int main() {
+    char str1[100], str2[100], result[200];
+    int choice;
+
+    while (1) {
+        printf("\n===== STRING OPERATIONS MENU =====\n");
+        printf("1. String Copy\n");
+        printf("2. String Concatenation\n");
+        printf("3. String Comparison\n");
+        printf("4. Exit\n");
+        printf("Enter your choice (1-4): ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1: {
+                // String Copy
+                printf("Enter a string: ");
+                scanf(" %[^\n]", str1);
+                str_copy(result, str1);
+                printf("Copied string: %s\n", result);
+                break;
+            }
+
+            case 2: {
+                // String Concatenation
+                printf("Enter first string: ");
+                scanf(" %[^\n]", str1);
+                printf("Enter second string: ");
+                scanf(" %[^\n]", str2);
+                str_copy(result, str1);   // Copy first string to result
+                str_concat(result, str2); // Append second string
+                printf("Concatenated string: %s\n", result);
+                break;
+            }
+
+            case 3: {
+                // String Comparison
+                printf("Enter first string: ");
+                scanf(" %[^\n]", str1);
+                printf("Enter second string: ");
+                scanf(" %[^\n]", str2);
+                int cmp = str_compare(str1, str2);
+                if (cmp == 0)
+                    printf("Strings are equal.\n");
+                else if (cmp > 0)
+                    printf("First string is greater.\n");
+                else
+                    printf("Second string is greater.\n");
+                break;
+            }
+
+            case 4:
+                printf("Exiting program. Goodbye!\n");
+                return 0;
+
+            default:
+                printf("Invalid choice! Try again.\n");
+        }
+    }
+
+    return 0;
+}
+Write a C Programs for Simple Interest, Prime Number, and Armstrong Number using Simple or Built-in Functions
+#include <stdio.h>
+#include <math.h>
+
+// Function to calculate Simple Interest
+void simpleInterest() {
+    float principal, rate, time, si;
+    printf("Enter Principal amount: ");
+    scanf("%f", &principal);
+    printf("Enter Rate of interest: ");
+    scanf("%f", &rate);
+    printf("Enter Time (in years): ");
+    scanf("%f", &time);
+
+    si = (principal * rate * time) / 100;
+    printf("Simple Interest = %.2f\n", si);
+}
+
+// Function to check Prime Number
+void primeCheck() {
+    int num, i, isPrime = 1;
+    printf("Enter a number: ");
+    scanf("%d", &num);
+
+    if (num <= 1) {
+        isPrime = 0;
+    } else {
+        for (i = 2; i <= num / 2; i++) {
+            if (num % i == 0) {
+                isPrime = 0;
+                break;
+            }
+        }
+    }
+
+    if (isPrime)
+        printf("%d is a Prime Number.\n", num);
+    else
+        printf("%d is NOT a Prime Number.\n", num);
+}
+
+// Function to check Armstrong Number
+void armstrongCheck() {
+    int num, temp, digit, sum = 0, n = 0;
+    printf("Enter a number: ");
+    scanf("%d", &num);
+    temp = num;
+
+    // Count digits
+    int t = num;
+    while (t != 0) {
+        n++;
+        t /= 10;
+    }
+
+    // Calculate sum of powered digits
+    while (temp != 0) {
+        digit = temp % 10;
+        sum += pow(digit, n);
+        temp /= 10;
+    }
+
+    if (sum == num)
+        printf("%d is an Armstrong Number.\n", num);
+    else
+        printf("%d is NOT an Armstrong Number.\n", num);
+}
+
+int main() {
+    int choice;
+
+    while (1) {
+        printf("\n===== MENU =====\n");
+        printf("1. Simple Interest\n");
+        printf("2. Prime Number Check\n");
+        printf("3. Armstrong Number Check\n");
+        printf("4. Exit\n");
+        printf("Enter your choice (1-4): ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1:
+                simpleInterest();
+                break;
+            case 2:
+                primeCheck();
+                break;
+            case 3:
+                armstrongCheck();
+                break;
+            case 4:
+                printf("Exiting program. Goodbye!\n");
+                return 0;
+            default:
+                printf("Invalid choice! Try again.\n");
+        }
+    }
+
+    return 0;
+}
+Write a C Programs on Recursive Functions for Fibonacci Series and Factoria
+#include <stdio.h>
+
+// Function to calculate factorial using recursion
+int factorial(int n) {
+    if (n == 0 || n == 1)
+        return 1;
+    else
+        return n * factorial(n - 1);
+}
+
+// Function to generate nth Fibonacci number using recursion
+int fibonacci(int n) {
+    if (n == 0)
+        return 0;
+    else if (n == 1)
+        return 1;
+    else
+        return fibonacci(n - 1) + fibonacci(n - 2);
+}
+
+int main() {
+    int choice, n, i;
+
+    while (1) {
+        printf("\n===== RECURSION MENU =====\n");
+        printf("1. Factorial of a Number\n");
+        printf("2. Fibonacci Series\n");
+        printf("3. Exit\n");
+        printf("Enter your choice (1-3): ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1: {
+                printf("Enter a number: ");
+                scanf("%d", &n);
+                printf("Factorial of %d = %d\n", n, factorial(n));
+                break;
+            }
+
+            case 2: {
+                printf("Enter number of terms: ");
+                scanf("%d", &n);
+                printf("Fibonacci Series: ");
+                for (i = 0; i < n; i++) {
+                    printf("%d ", fibonacci(i));
+                }
+                printf("\n");
+                break;
+            }
+
+            case 3:
+                printf("Exiting program. Goodbye!\n");
+                return 0;
+
+            default:
+                printf("Invalid choice! Please try again.\n");
+        }
+    }
+
+    return 0;
+}
+Write a C Programs on Structures for Distance Addition and CGPA Calculation
+#include <stdio.h>
+
+// Structure for Distance
+struct Distance {
+    int feet;
+    float inches;
+};
+
+// Structure for Student CGPA calculation
+struct Student {
+    char name[50];
+    int subjects;
+    float marks[10];
+    float credits[10];
+    float cgpa;
+};
+
+// Function to add two distances
+struct Distance addDistance(struct Distance d1, struct Distance d2) {
+    struct Distance result;
+    result.feet = d1.feet + d2.feet;
+    result.inches = d1.inches + d2.inches;
+
+    // Convert inches to feet if >= 12
+    if (result.inches >= 12.0) {
+        result.inches -= 12.0;
+        result.feet++;
+    }
+    return result;
+}
+
+// Function to calculate CGPA
+void calculateCGPA(struct Student *s) {
+    float totalMarks = 0, totalCredits = 0;
+    for (int i = 0; i < s->subjects; i++) {
+        totalMarks += s->marks[i] * s->credits[i];
+        totalCredits += s->credits[i];
+    }
+    s->cgpa = totalMarks / totalCredits;
+}
+
+int main() {
+    int choice;
+
+    while (1) {
+        printf("\n===== STRUCTURE PROGRAM MENU =====\n");
+        printf("1. Distance Addition\n");
+        printf("2. CGPA Calculation\n");
+        printf("3. Exit\n");
+        printf("Enter your choice (1-3): ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1: {
+                struct Distance d1, d2, sum;
+                printf("Enter first distance (feet inches): ");
+                scanf("%d %f", &d1.feet, &d1.inches);
+                printf("Enter second distance (feet inches): ");
+                scanf("%d %f", &d2.feet, &d2.inches);
+
+                sum = addDistance(d1, d2);
+                printf("Total Distance = %d feet %.2f inches\n", sum.feet, sum.inches);
+                break;
+            }
+
+            case 2: {
+                struct Student s;
+                printf("Enter student name: ");
+                scanf(" %[^\n]", s.name);
+                printf("Enter number of subjects (max 10): ");
+                scanf("%d", &s.subjects);
+
+                printf("Enter marks and credits for each subject:\n");
+                for (int i = 0; i < s.subjects; i++) {
+                    printf("Subject %d - Marks(out of 10): ", i + 1);
+                    scanf("%f", &s.marks[i]);
+                    printf("Subject %d - Credits: ", i + 1);
+                    scanf("%f", &s.credits[i]);
+                }
+
+                calculateCGPA(&s);
+                printf("\nStudent Name: %s\n", s.name);
+                printf("CGPA = %.2f\n", s.cgpa);
+                break;
+            }
+
+            case 3:
+                printf("Exiting program. Goodbye!\n");
+                return 0;
+
+            default:
+                printf("Invalid choice! Try again.\n");
+        }
+    }
+
+    return 0;
+}
+Write a C Programs on Unions includes Usage and Display of Union Variables 
+#include <stdio.h>
+#include <string.h>
+
+// Define a union
+union Student {
+    int id;
+    float marks;
+    char name[30];
+};
+
+int main() {
+    union Student s;
+
+    printf("===== UNION DEMONSTRATION PROGRAM =====\n");
+
+    // Assign and display integer value
+    s.id = 101;
+    printf("\nAfter assigning ID:\n");
+    printf("ID = %d\n", s.id);
+
+    // Assign and display float value
+    s.marks = 89.75;
+    printf("\nAfter assigning Marks:\n");
+    printf("Marks = %.2f\n", s.marks);
+
+    // Assign and display string value
+    strcpy(s.name, "Alice");
+    printf("\nAfter assigning Name:\n");
+    printf("Name = %s\n", s.name);
+
+    // Display memory sharing behavior
+    printf("\nNote: In a union, all members share the same memory.\n");
+    printf("Size of union Student = %lu bytes\n", sizeof(s));
+
+    printf("\nIf you try to print previous values, they may be overwritten:\n");
+    printf("ID = %d\n", s.id);
+    printf("Marks = %.2f\n", s.marks);
+    printf("Name = %s\n", s.name);
+
+    return 0;
+}
+Write a C Programs on Pointers includes String Sorting by Length and Calculation of Area and Circumference of a Circle 
+#include <stdio.h>
+#include <string.h>
+#include <math.h>
+
+#define MAX 10
+
+// Function to sort strings by their length using pointers
+void sortStringsByLength(char *str[], int n) {
+    char *temp;
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = i + 1; j < n; j++) {
+            if (strlen(str[i]) > strlen(str[j])) {
+                temp = str[i];
+                str[i] = str[j];
+                str[j] = temp;
+            }
+        }
+    }
+}
+
+// Function to calculate area and circumference using pointers
+void circleCalculations(float *radius, float *area, float *circumference) {
+    *area = M_PI * (*radius) * (*radius);
+    *circumference = 2 * M_PI * (*radius);
+}
+
+int main() {
+    int choice;
+
+    while (1) {
+        printf("\n===== POINTERS PROGRAM MENU =====\n");
+        printf("1. String Sorting by Length\n");
+        printf("2. Area and Circumference of a Circle\n");
+        printf("3. Exit\n");
+        printf("Enter your choice (1-3): ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1: {
+                int n;
+                char str[MAX][100];
+                char *ptr[MAX];
+
+                printf("Enter number of strings: ");
+                scanf("%d", &n);
+                getchar(); // clear input buffer
+
+                printf("Enter %d strings:\n", n);
+                for (int i = 0; i < n; i++) {
+                    fgets(str[i], sizeof(str[i]), stdin);
+                    str[i][strcspn(str[i], "\n")] = '\0'; // remove newline
+                    ptr[i] = str[i]; // assign pointer
+                }
+
+                sortStringsByLength(ptr, n);
+
+                printf("\nStrings sorted by length:\n");
+                for (int i = 0; i < n; i++) {
+                    printf("%s (Length: %lu)\n", ptr[i], strlen(ptr[i]));
+                }
+                break;
+            }
+
+            case 2: {
+                float radius, area, circumference;
+                printf("Enter the radius of the circle: ");
+                scanf("%f", &radius);
+
+                circleCalculations(&radius, &area, &circumference);
+
+                printf("\nUsing pointers:\n");
+                printf("Radius = %.2f\n", radius);
+                printf("Area = %.2f\n", area);
+                printf("Circumference = %.2f\n", circumference);
+                break;
+            }
+
+            case 3:
+                printf("Exiting program. Goodbye!\n");
+                return 0;
+
+            default:
+                printf("Invalid choice! Try again.\n");
+        }
+    }
+
+    return 0;
+}
